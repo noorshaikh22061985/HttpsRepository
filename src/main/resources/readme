@@ -1,0 +1,61 @@
+D:\nshaikh@outlook.com\CustomTagWorkspace\demo\src\main\java\com\example\demo>
+
+
+keytool -genkeypair -alias entelens -keyalg RSA -keysize 2048 -storetype PKCS12 -keystore entelens.p12 -storepass entelens123 -keypass entelens123 -validity 3650
+
+keytool -genkeypair -alias entelens -keyalg RSA -keystore entelens.p12 -storetype PKCS12 -validity 365
+
+
+generated = entelens.p12
+
+
+old:
+----
+keytool -exportcert -alias entelens -keystore entelens.p12 -storetype PKCS12 -file entelens.cer
+
+generated - entelens.cer
+
+certmgr.msc
+
+new:
+----
+
+keytool -genkeypair -alias entelens -keyalg RSA -keysize 2048 -validity 365 -storetype PKCS12 -keystore entelens.p12 -dname "CN=entelens" -ext SAN=dns:entelens,dns:localhost,ip:127.0.0.1
+
+
+keytool -genkeypair ^
+-alias entelens ^
+-keyalg RSA ^
+-keysize 2048 ^
+-validity 365 ^
+-storetype PKCS12 ^
+-keystore entelens.p12 ^
+-dname "CN=entelens" ^
+-ext "SAN=dns:entelens,dns:localhost,ip:127.0.0.1"
+
+
+
+
+
+
+
+delete alias:
+-----------------
+keytool -delete -alias entelens -keystore entelens.p12 -storetype PKCS12
+
+
+Option 3: Certificate Verify What’s Inside (Good Practice)
+
+keytool -list -v -keystore entelens.p12 -storetype PKCS12
+
+
+
+
+
+
+keytool -list -v -keystore entelens.p12 -storetype PKCS12
+
+
+
+gradlew clean test
+gradlew bootRun
